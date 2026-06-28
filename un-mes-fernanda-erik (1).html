@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nuestro primer mes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #fbf3ee;
+    --blush: #f3d9d6;
+    --rose: #c98a8a;
+    --rose-deep: #a8615f;
+    --plum: #5b3a3f;
+    --gold: #c9a14a;
+    --ink: #3c2b2c;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(201,138,138,0.10), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(201,161,74,0.10), transparent 45%);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif{
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ---------- Floating petals background ---------- */
+  #petals{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal{
+    position: absolute;
+    top: -5%;
+    border-radius: 60% 0 60% 0;
+    background: var(--blush);
+    opacity: 0.55;
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); }
+    100%{ transform: translateY(115vh) translateX(var(--drift, 30px)) rotate(360deg); }
+  }
+
+  section{
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    padding: 8vh 7vw;
+    text-align:center;
+  }
+
+  .section-ornament{
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--rose-deep);
+    opacity: 0.45;
+  }
+  .section-ornament .line{
+    width: 22px;
+    height: 1px;
+    background: var(--rose-deep);
+  }
+  .section-ornament .mark{
+    font-size: 0.6rem;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    background: radial-gradient(circle at 50% 20%, var(--blush) 0%, var(--cream) 65%);
+  }
+  .eyebrow{
+    font-size: 0.78rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    animation: riseIn 1s ease forwards;
+    animation-delay: 0.1s;
+  }
+  .hero-title{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 11vw, 4.6rem);
+    line-height: 1.05;
+    color: var(--plum);
+    opacity: 0;
+    animation: riseIn 1.1s ease forwards;
+    animation-delay: 0.35s;
+  }
+  .hero-title em{
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+  .hero-sub{
+    margin-top: 1.4rem;
+    font-size: 1.02rem;
+    font-weight: 300;
+    max-width: 320px;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0;
+    animation: riseIn 1.1s ease forwards;
+    animation-delay: 0.65s;
+  }
+  .hero-names{
+    margin-top: 2.6rem;
+    display:flex;
+    align-items:center;
+    gap: 0.9rem;
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--rose-deep);
+    opacity: 0;
+    animation: riseIn 1.1s ease forwards;
+    animation-delay: 0.9s;
+  }
+  .hero-names .line{
+    width: 28px;
+    height: 1px;
+    background: var(--rose-deep);
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom: 2.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0;
+    animation: riseIn 1s ease forwards, bob 2.4s ease-in-out infinite;
+    animation-delay: 1.3s, 2s;
+  }
+  @keyframes riseIn{
+    from{ opacity:0; transform: translateY(16px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(6px); }
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(26px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  /* ---------- LETTER ---------- */
+  #letter{
+    background: var(--cream);
+  }
+  .letter-card{
+    position: relative;
+    background: #fffaf7;
+    border-radius: 22px;
+    padding: 2.6rem 1.9rem 2.4rem;
+    box-shadow: 0 18px 50px -12px rgba(91,58,63,0.18), 0 2px 8px rgba(91,58,63,0.06);
+    border: 1px solid rgba(201,161,74,0.25);
+    max-width: 480px;
+  }
+  .letter-card::before{
+    content:'';
+    position:absolute;
+    top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px solid rgba(201,161,74,0.18);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+  .quote-mark{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 4.2rem;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: -0.6rem;
+  }
+  .letter-text{
+    font-family:'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 4.4vw, 1.6rem);
+    line-height: 1.62;
+    max-width: 480px;
+    color: var(--plum);
+    text-align: left;
+  }
+  .letter-text p{ margin-bottom: 1.3rem; }
+  .letter-text p:last-child{ margin-bottom: 0; }
+  .letter-text .accent{
+    color: var(--rose-deep);
+    font-style: italic;
+  }
+  .signature{
+    margin-top: 2.4rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--rose-deep);
+  }
+
+  /* ---------- WHY I LOVE HER — chips ---------- */
+  #why{
+    background: linear-gradient(180deg, var(--cream), var(--blush) 60%, var(--cream));
+  }
+  .why-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    color: var(--plum);
+    margin-bottom: 2.6rem;
+  }
+  .why-title em{ color: var(--rose-deep); font-style:italic; }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 0.7rem;
+    justify-content:center;
+    max-width: 420px;
+  }
+  .chip{
+    font-size: 0.92rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--blush);
+    color: var(--rose-deep);
+    box-shadow: 0 6px 16px rgba(168,97,95,0.10);
+    transition: transform 0.2s ease;
+  }
+  .chip:active{ transform: scale(0.95); }
+  .chip.gold{
+    border-color: rgba(201,161,74,0.4);
+    color: var(--gold);
+    background: #fffdf6;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  #timeline{
+    background: var(--cream);
+    padding-top: 10vh;
+    padding-bottom: 10vh;
+  }
+  .tl-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    color: var(--plum);
+    margin-bottom: 0.6rem;
+  }
+  .tl-title em{ color: var(--rose-deep); font-style:italic; }
+  .tl-sub{
+    font-size: 0.92rem;
+    color: var(--rose-deep);
+    opacity: 0.85;
+    margin-bottom: 3.2rem;
+    letter-spacing: 0.04em;
+  }
+  .tl-track{
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+  }
+  .tl-line{
+    position:absolute;
+    left: 9px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--rose), var(--blush));
+  }
+  .tl-item{
+    position: relative;
+    display:flex;
+    gap: 1.3rem;
+    text-align:left;
+    padding-bottom: 1.8rem;
+  }
+  .tl-item:last-child{ padding-bottom: 0; }
+  .tl-content{
+    background: #fffaf7;
+    border: 1px solid rgba(201,161,74,0.18);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 6px 16px rgba(91,58,63,0.06);
+    flex: 1;
+  }
+  .tl-dot{
+    flex-shrink:0;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--rose-deep);
+    margin-top: 0.15rem;
+    position:relative;
+  }
+  .tl-dot::after{
+    content:'';
+    position:absolute;
+    inset: 4px;
+    border-radius:50%;
+    background: var(--rose-deep);
+  }
+  .tl-day{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--rose-deep);
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+  }
+  .tl-text{
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* ---------- FUTURE ---------- */
+  #future{
+    background: linear-gradient(180deg, var(--cream), var(--blush) 55%, var(--cream));
+  }
+  .future-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    color: var(--plum);
+    margin-bottom: 2.2rem;
+  }
+  .future-title em{ color: var(--rose-deep); font-style: italic; }
+  .future-text{
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+    line-height: 1.6;
+    color: var(--plum);
+    max-width: 420px;
+  }
+  .future-text .accent{ color: var(--rose-deep); font-style: italic; }
+  .future-icons{
+    display:flex;
+    gap: 2.2rem;
+    margin-top: 2.4rem;
+    font-size: 1.6rem;
+  }
+
+  /* ---------- ambient floating hearts ---------- */
+  .ambient-hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+  }
+  .ambient-heart{
+    position:absolute;
+    bottom:-8%;
+    opacity:0;
+    color: var(--rose);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) scale(0.8); opacity:0; }
+    8%{ opacity: 0.5; }
+    90%{ opacity: 0.35; }
+    100%{ transform: translateY(-108vh) translateX(var(--hdrift,20px)) scale(1); opacity:0; }
+  }
+
+
+  /* ---------- ACTA ---------- */
+  #acta{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(201,161,74,0.08), transparent 50%),
+      linear-gradient(180deg, var(--cream), var(--blush) 50%, var(--cream));
+    padding-top: 6vh;
+    padding-bottom: 6vh;
+  }
+  .acta-pre{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1.2rem;
+  }
+  .acta-doc{
+    position: relative;
+    background: #fffaf2;
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 2.4rem 1.6rem 2.6rem;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 24px 60px -16px rgba(91,58,63,0.26), 0 4px 14px rgba(91,58,63,0.08);
+    overflow: hidden;
+  }
+  .acta-doc::before{
+    content:'';
+    position:absolute;
+    inset: 9px;
+    border: 1px solid rgba(201,161,74,0.5);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .acta-watermark{
+    position:absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%) rotate(-18deg);
+    font-family:'Cormorant Garamond', serif;
+    font-size: 5.5rem;
+    color: rgba(201,161,74,0.07);
+    white-space: nowrap;
+    pointer-events:none;
+    user-select:none;
+    letter-spacing: 0.05em;
+    z-index: 0;
+  }
+  .acta-content{ position: relative; z-index: 1; }
+  .acta-folio{
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(168,97,95,0.55);
+    margin-bottom: 1.2rem;
+    display:flex;
+    justify-content: space-between;
+  }
+  .acta-seal{
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
+  }
+  .acta-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.45rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 0.3rem;
+  }
+  .acta-sub{
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1.3rem;
+  }
+  .acta-divider{
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 1.5rem;
+  }
+  .acta-intro{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--plum);
+    text-align: left;
+    margin-bottom: 1.5rem;
+    opacity: 0.92;
+  }
+  .acta-clauses{
+    text-align: left;
+    margin-bottom: 1.6rem;
+  }
+  .acta-clause{
+    display:flex;
+    gap: 0.65rem;
+    margin-bottom: 0.95rem;
+  }
+  .acta-clause:last-child{ margin-bottom: 0; }
+  .acta-clause-num{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--gold);
+    font-size: 1.02rem;
+    flex-shrink: 0;
+    min-width: 1.2rem;
+  }
+  .acta-clause-text{
+    font-family:'Cormorant Garamond', serif;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .acta-clause-text .blank{
+    color: var(--rose-deep);
+    font-style: italic;
+    font-weight: 600;
+  }
+  .acta-rule{
+    border: none;
+    border-top: 1px dashed rgba(201,161,74,0.45);
+    margin: 1.5rem 0;
+  }
+  .acta-witness-label{
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .acta-signatures{
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.7rem;
+  }
+  .acta-sig-block{
+    flex: 1;
+    text-align: center;
+  }
+  .acta-sig-erik{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--plum);
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .acta-sig-caption{
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0.7;
+  }
+  .acta-field{ text-align: left; }
+  .acta-sig-block .acta-field{ text-align: center; }
+  .acta-label{
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 0.4rem;
+    display:block;
+    text-align: center;
+  }
+  .acta-input{
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--rose);
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--plum);
+    padding: 0.2rem 0.1rem 0.4rem;
+    outline: none;
+    text-align: center;
+  }
+  .acta-input::placeholder{
+    color: rgba(168,97,95,0.32);
+    font-style: italic;
+  }
+  .acta-input:focus{
+    border-bottom-color: var(--rose-deep);
+  }
+  .btn-sign{
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    background: var(--rose-deep);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 0.94rem;
+    padding: 0.85rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(168,97,95,0.3);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    margin-top: 0.4rem;
+  }
+  .btn-sign:active{ transform: scale(0.97); }
+  .btn-sign:disabled{
+    opacity: 0.4;
+    box-shadow: none;
+  }
+  .acta-stamp{
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--rose-deep);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform: rotate(-14deg) scale(0);
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: rgba(255,250,242,0.97);
+    z-index: 2;
+  }
+  .acta-stamp.show{ transform: rotate(-14deg) scale(1); }
+  .acta-stamp-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--rose-deep);
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  #final{
+    background: radial-gradient(circle at 50% 30%, var(--blush) 0%, var(--cream) 70%);
+    position: relative;
+  }
+
+  #final{
+    background: radial-gradient(circle at 50% 30%, var(--blush) 0%, var(--cream) 70%);
+    position: relative;
+  }
+  .final-pre{
+    font-size: 0.78rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    margin-bottom: 1.4rem;
+  }
+  .final-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+    color: var(--plum);
+    max-width: 360px;
+    line-height: 1.2;
+    margin-bottom: 2.6rem;
+  }
+  .final-title em{ color: var(--rose-deep); font-style: italic; }
+
+  .btn-wrap{
+    position: relative;
+    height: 64px;
+    width: 280px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn-yes, .btn-no{
+    position:absolute;
+    border:none;
+    cursor:pointer;
+    font-family:'Outfit', sans-serif;
+    font-weight: 500;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-yes{
+    background: var(--rose-deep);
+    color: #fff;
+    font-size: 1rem;
+    padding: 0.95rem 2.2rem;
+    box-shadow: 0 10px 24px rgba(168,97,95,0.35);
+    z-index: 3;
+  }
+  .btn-yes:active{ transform: scale(0.96); }
+  .btn-no{
+    background: #fff;
+    color: var(--rose-deep);
+    border: 1px solid var(--blush);
+    font-size: 0.92rem;
+    padding: 0.85rem 1.7rem;
+    z-index: 2;
+  }
+
+  .final-after{
+    margin-top: 2.2rem;
+    font-family:'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--rose-deep);
+    opacity:0;
+    max-width: 300px;
+    transition: opacity 0.6s ease;
+  }
+  .final-after.show{ opacity:1; }
+
+  .heart-burst{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index: 5;
+    overflow:hidden;
+  }
+  .burst-heart{
+    position:absolute;
+    bottom: -10%;
+    font-size: 1.4rem;
+    opacity:0;
+  }
+
+  footer{
+    position: relative;
+    z-index:2;
+    text-align:center;
+    padding: 3rem 0 2.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    opacity: 0.7;
+  }
+
+  /* ---------- music toggle ---------- */
+  #musicToggle{
+    position: fixed;
+    bottom: 1.4rem;
+    right: 1.4rem;
+    z-index: 50;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,161,74,0.4);
+    background: #fffaf2;
+    box-shadow: 0 8px 22px rgba(91,58,63,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.15rem;
+    transition: transform 0.2s ease;
+  }
+  #musicToggle:active{ transform: scale(0.92); }
+  #musicToggle .bar{
+    display: inline-block;
+    width: 3px;
+    margin: 0 1.5px;
+    background: var(--rose-deep);
+    border-radius: 2px;
+    animation: musicBar 1s ease-in-out infinite;
+  }
+  #musicToggle.paused .bar{ animation-play-state: paused; height: 4px !important; }
+  #musicToggle .bar:nth-child(1){ height: 10px; animation-delay: 0s; }
+  #musicToggle .bar:nth-child(2){ height: 16px; animation-delay: 0.15s; }
+  #musicToggle .bar:nth-child(3){ height: 8px; animation-delay: 0.3s; }
+  @keyframes musicBar{
+    0%, 100%{ transform: scaleY(0.4); }
+    50%{ transform: scaleY(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<section id="hero">
+  <div class="ambient-hearts" id="ambientHero"></div>
+  <div class="eyebrow">28 de junio · primer mes</div>
+  <h1 class="hero-title">Un mes de<br><em>quererte</em></h1>
+  <p class="hero-sub">y se siente como si fuera apenas el primer día contigo.</p>
+  <div class="hero-names">
+    <span>Erik</span>
+    <span class="line"></span>
+    <span>&#10084;</span>
+    <span class="line"></span>
+    <span>Fernanda</span>
+  </div>
+  <div class="scroll-cue">desliza ↓</div>
+</section>
+
+<section id="letter">
+  <div class="reveal letter-card">
+    <div class="quote-mark">&ldquo;</div>
+    <div class="letter-text">
+      <p>Amor mío, llevo varios días pensando cómo empezar esto, y la verdad es que no encuentro una sola forma porque tengo demasiado que decirte. Así que voy a empezar por lo más simple: de ti me gusta <span class="accent">absolutamente todo</span>, aunque todavía nos separen tantos kilómetros.</p>
+
+      <p>Me gusta cómo te expresas. Sé que suena raro decirlo así, pero es la verdad: he aprendido a conocerte en cada mensaje, en cada audio, en cada foto que me mandas sin avisar. Reconozco tu voz cuando está cansada y cuando está feliz, sé cuándo te estás riendo sola del teléfono antes de que me lo digas. Conozco tu manera de ser antes de conocerte del todo en persona, y ya la amo.</p>
+
+      <p>Me gusta que cada audio, cada mensaje, cada foto tuya se sienta como si me hubieras estado esperando para mandarlo. Me gusta que, sin vernos todavía, sin un abrazo de por medio, hayas encontrado mil formas de hacerme sentir cuidado: en un "¿ya comiste?", en un "cuídate mucho", en que te acuerdes de cosas que yo mismo olvido de mí.</p>
+
+      <p>Te admiro muchísimo. Eres de las personas que se superan cada día sin hacer ruido, sin pedir aplausos, simplemente trabajando en silencio para ser mejor, incluso en los días en que la distancia pesa más de lo normal. Eso para mí dice más de ti que mil palabras bonitas.</p>
+
+      <p>Eres una mujer espectacular. Y lo digo con la certeza de alguien que, sin buscarlo, encontró exactamente lo que siempre soñó, aunque sea a través de una pantalla por ahora. Porque eso eres: lo que siempre soñé, hecho realidad, aunque todavía no pueda tomarte de la mano.</p>
+
+      <p>Hoy se cumple apenas un mes, y ya no me imagino los días sin tus mensajes. No hemos podido vernos aún, pero lo hemos hablado, y para mí ya no es un "algún día" lejano: es algo que quiero hacer realidad pronto, sin importar cuánto camino haya que recorrer para llegar a ti.</p>
+
+      <p>Quiero seguir aprendiendo de ti, quiero seguir descubriendo cosas nuevas que amar en cada conversación, y quiero, algún día, que seas mi esposa y la mamá de mis hijos. Esto que siento por ti es de las cosas más reales que me han pasado, aunque por ahora viva en un teléfono.</p>
+
+      <p>Gracias por decir que sí hace un mes. Gracias por elegirme todos los días desde entonces, aunque sea con kilómetros de distancia entre los dos.</p>
+    </div>
+    <div class="signature">— Erik, que te ama más cada día</div>
+  </div>
+  <div class="section-ornament"><span class="line"></span><span class="mark">&#10022;</span><span class="line"></span></div>
+</section>
+
+<section id="why">
+  <div class="ambient-hearts" id="ambientWhy"></div>
+  <h2 class="why-title reveal">cosas que amo<br><em>de ti</em></h2>
+  <div class="chips reveal">
+    <span class="chip">tu manera de expresarte</span>
+    <span class="chip gold">tus buenos días</span>
+    <span class="chip">cómo me cuidas desde lejos</span>
+    <span class="chip">tu fuerza</span>
+    <span class="chip">cómo te superas cada día</span>
+    <span class="chip gold">tu manera de ver la vida</span>
+    <span class="chip">tu paciencia conmigo</span>
+    <span class="chip">cómo te imagino sonriendo al leerme</span>
+    <span class="chip">que estés al pendiente de mí</span>
+    <span class="chip gold">tus mensajes de buenas noches</span>
+    <span class="chip">lo espectacular que eres</span>
+    <span class="chip">las ganas de conocernos en persona</span>
+    <span class="chip">que seas tú</span>
+  </div>
+  <div class="section-ornament"><span class="line"></span><span class="mark">&#10022;</span><span class="line"></span></div>
+</section>
+
+<section id="timeline">
+  <h2 class="tl-title reveal">nuestro primer<br><em>mes</em></h2>
+  <p class="tl-sub reveal">treinta días que ya quiero repetir toda la vida</p>
+  <div class="tl-track reveal">
+    <div class="tl-line"></div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-day">día 1</div>
+        <div class="tl-text">El día que decidiste darme una oportunidad. El mejor sí que me han dicho.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-day">semana 1</div>
+        <div class="tl-text">Aprendiendo tu forma de expresarte, tu voz en los audios, la manera en la que dices las cosas sin pensarlas dos veces.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-day">semana 2 y 3</div>
+        <div class="tl-text">Cada día contigo se volvió mi parte favorita del día, sin darme cuenta.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-day">hoy</div>
+        <div class="tl-text">Un mes después, te quiero más que el primer día. Y esto apenas empieza.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section-ornament"><span class="line"></span><span class="mark">&#10022;</span><span class="line"></span></div>
+</section>
+
+<section id="future">
+  <div class="ambient-hearts" id="ambientFuture"></div>
+  <h2 class="future-title reveal">lo que sueño<br><em>contigo</em></h2>
+  <p class="future-text reveal">
+    No quiero esto solo por un mes, ni por un año.
+    Sueño con el día en que por fin pueda abrazarte de verdad,
+    sin pantalla de por medio, y se sienta tan natural como ya se siente quererte.
+    Quiero las mañanas contigo, los planes pequeños y los grandes,
+    quiero verte cumplir cada cosa que te propongas y estar ahí aplaudiéndote.
+    Sueño con algún día decirte <span class="accent">esposa</span>,
+    y con que seas la <span class="accent">mamá de mis hijos</span>.
+    Contigo todo se siente posible, amor mío. Todo.
+  </p>
+  <div class="future-icons reveal">
+    <span>&#10084;</span>
+    <span>&#128141;</span>
+    <span>&#8734;</span>
+  </div>
+  <div class="section-ornament"><span class="line"></span><span class="mark">&#10022;</span><span class="line"></span></div>
+</section>
+
+<section id="acta">
+  <div class="acta-pre reveal">documento simbólico</div>
+  <div class="acta-doc reveal">
+    <div class="acta-watermark">amor &amp; amor</div>
+    <div class="acta-content">
+      <div class="acta-folio">
+        <span>folio n.º 001</span>
+        <span>28 · 06</span>
+      </div>
+      <div class="acta-seal">&#128141;</div>
+      <div class="acta-title">Acta de promesa</div>
+      <div class="acta-sub">erik &amp; fernanda</div>
+      <div class="acta-divider"></div>
+
+      <p class="acta-intro">
+        En la ciudad donde sea que estemos, a un mes de habernos dado una oportunidad,
+        se redacta la presente acta para que quede constancia de lo siguiente:
+      </p>
+
+      <div class="acta-clauses">
+        <div class="acta-clause">
+          <span class="acta-clause-num">I.</span>
+          <span class="acta-clause-text">Que yo, <span class="blank">Erik</span>, elijo a Fernanda cada día, sin importar los kilómetros que nos separen hoy.</span>
+        </div>
+        <div class="acta-clause">
+          <span class="acta-clause-num">II.</span>
+          <span class="acta-clause-text">Que prometo cuidarla desde lejos con la misma intención con la que la cuidaría de cerca.</span>
+        </div>
+        <div class="acta-clause">
+          <span class="acta-clause-num">III.</span>
+          <span class="acta-clause-text">Que trabajaré para que esta distancia se vuelva cada vez más corta, hasta desaparecer.</span>
+        </div>
+        <div class="acta-clause">
+          <span class="acta-clause-num">IV.</span>
+          <span class="acta-clause-text">Que el destino final de esta promesa es construir una vida, una familia y un <span class="blank">para siempre</span> juntos.</span>
+        </div>
+      </div>
+
+      <hr class="acta-rule">
+      <div class="acta-witness-label">firman de conformidad</div>
+
+      <div class="acta-signatures">
+        <div class="acta-sig-block">
+          <div class="acta-sig-erik">Erik</div>
+          <div class="acta-sig-caption">la primera parte</div>
+        </div>
+        <div class="acta-sig-block">
+          <div class="acta-field">
+            <input type="text" id="actaName" class="acta-input" placeholder="firma aquí">
+          </div>
+          <div class="acta-sig-caption">la segunda parte</div>
+        </div>
+      </div>
+
+      <button class="btn-sign" id="btnSign" disabled>Firmar y aceptar</button>
+    </div>
+    <div class="acta-stamp" id="actaStamp">
+      <div class="acta-stamp-text">aceptado<br>28 jun</div>
+    </div>
+  </div>
+  <div class="section-ornament"><span class="line"></span><span class="mark">&#10022;</span><span class="line"></span></div>
+</section>
+
+<section id="final">
+  <div class="ambient-hearts" id="ambientFinal"></div>
+  <div class="final-pre">una pregunta para ti</div>
+  <h2 class="final-title">¿Quieres seguir<br>escribiendo <em>esta historia</em><br>conmigo?</h2>
+  <div class="btn-wrap">
+    <button class="btn-no" id="btnNo">No</button>
+    <button class="btn-yes" id="btnYes">Sí, siempre</button>
+  </div>
+  <p class="final-after" id="afterMsg">te amo, mi amor. feliz mes, Fernanda. &#10084;</p>
+  <div class="heart-burst" id="heartBurst"></div>
+</section>
+
+<footer>hecho con amor por erik</footer>
+
+<button id="musicToggle" class="paused" aria-label="Pausar o reproducir música">
+  <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+
+<script>
+  // ---------- petals ----------
+  const petalContainer = document.getElementById('petals');
+  const petalCount = 14;
+  for(let i=0;i<petalCount;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random()*10;
+    p.style.width = size+'px';
+    p.style.height = size*0.8+'px';
+    p.style.left = (Math.random()*100)+'%';
+    p.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    p.style.animationDuration = (10+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*-15)+'s';
+    petalContainer.appendChild(p);
+  }
+
+  // ---------- ambient floating hearts per section ----------
+  const ambientIds = ['ambientHero','ambientWhy','ambientFuture','ambientFinal'];
+  ambientIds.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const count = 7;
+    for(let i=0;i<count;i++){
+      const h = document.createElement('div');
+      h.className = 'ambient-heart';
+      h.innerHTML = '&#10084;';
+      h.style.left = (5 + Math.random()*90)+'%';
+      h.style.fontSize = (10 + Math.random()*14)+'px';
+      h.style.setProperty('--hdrift', (Math.random()*60-30)+'px');
+      h.style.animationDuration = (9+Math.random()*8)+'s';
+      h.style.animationDelay = (Math.random()*-12)+'s';
+      el.appendChild(h);
+    }
+  });
+
+  // ---------- acta de promesa: firma ----------
+  const actaName = document.getElementById('actaName');
+  const btnSign = document.getElementById('btnSign');
+  const actaStamp = document.getElementById('actaStamp');
+
+  actaName.addEventListener('input', ()=>{
+    btnSign.disabled = actaName.value.trim().length === 0;
+  });
+
+  btnSign.addEventListener('click', ()=>{
+    const name = actaName.value.trim();
+    if(!name) return;
+    actaStamp.classList.add('show');
+    btnSign.textContent = 'Firmado ✓';
+    btnSign.disabled = true;
+    actaName.disabled = true;
+    actaName.style.fontWeight = '700';
+  });
+
+  // ---------- música instrumental original (sintetizada) ----------
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  let masterGain = null;
+
+  // Progresión romántica con aire latino: Am - F - C - G (en notas, Hz aprox)
+  // Patrón de arpegio tipo guitarra: bajo + arpegio ascendente, looped
+  const NOTE = {
+    'A2': 110.00, 'C3': 130.81, 'E3': 164.81, 'A3': 220.00,
+    'F2': 87.31,  'F3': 174.61, 'A3b': 220.00, 'C4': 261.63,
+    'C3b': 130.81, 'E4': 329.63, 'G3': 196.00,
+    'G2': 98.00,  'B3': 246.94, 'D4': 293.66,
+    'E2': 82.41,  'E3b': 164.81, 'G3s': 207.65
+  };
+
+  // Cada acorde: [nota_baja, ...arpegio de 4 notas], duración de cada paso en segundos
+  const progression = [
+    { bass: 110.00, arp: [220.00, 261.63, 329.63, 261.63] },   // Am
+    { bass: 87.31,  arp: [174.61, 220.00, 261.63, 220.00] },   // F
+    { bass: 130.81, arp: [196.00, 261.63, 329.63, 261.63] },   // C
+    { bass: 98.00,  arp: [196.00, 246.94, 293.66, 246.94] },   // G
+  ];
+
+  const STEP_TIME = 0.42; // segundos por nota de arpegio
+
+  function pluck(freq, time, duration, gainValue){
+    // Simula el "pluck" de una cuerda: oscilador + filtro paso bajo + envolvente rápida
+    const osc = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    osc.type = 'triangle';
+    osc2.type = 'sine';
+    osc2.frequency.value = freq * 2; // armónico para dar cuerpo
+    osc.frequency.value = freq;
+
+    filter.type = 'lowpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 0.7;
+
+    osc.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+
+    const now = time;
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(gainValue, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + duration + 0.05);
+    osc2.stop(now + duration + 0.05);
+  }
+
+  function scheduleChord(chord, startTime){
+    // bajo (bordón) suave
+    pluck(chord.bass, startTime, STEP_TIME * 2.2, 0.10);
+    // arpegio de 4 notas tipo punteo de guitarra
+    chord.arp.forEach((freq, i)=>{
+      const t = startTime + i * STEP_TIME;
+      pluck(freq, t, STEP_TIME * 1.15, 0.085);
+    });
+  }
+
+  function playLoop(){
+    if(!musicPlaying) return;
+    const chord = progression[loopIndex % progression.length];
+    const now = audioCtx.currentTime;
+    scheduleChord(chord, now + 0.02);
+    loopIndex++;
+    musicTimer = setTimeout(playLoop, STEP_TIME * 4 * 1000);
+  }
+
+  let loopIndex = 0;
+
+  function startMusic(){
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.5;
+      masterGain.connect(audioCtx.destination);
+    }
+    if(audioCtx.state === 'suspended'){ audioCtx.resume(); }
+    musicPlaying = true;
+    loopIndex = 0;
+    playLoop();
+  }
+
+  function stopMusic(){
+    musicPlaying = false;
+    if(musicTimer) clearTimeout(musicTimer);
+  }
+
+  const musicToggle = document.getElementById('musicToggle');
+  let musicStarted = false;
+
+  function toggleMusic(){
+    if(!musicStarted){
+      startMusic();
+      musicStarted = true;
+    } else if(musicPlaying){
+      stopMusic();
+    } else {
+      startMusic();
+    }
+    musicToggle.classList.toggle('paused', !musicPlaying);
+  }
+
+  musicToggle.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    toggleMusic();
+    document.removeEventListener('touchstart', autoStartOnce);
+    document.removeEventListener('click', autoStartOnce);
+  });
+
+  // Autoplay suave al primer toque en cualquier parte de la página
+  // (los navegadores bloquean audio sin interacción del usuario)
+  function autoStartOnce(){
+    if(!musicStarted){
+      startMusic();
+      musicStarted = true;
+      musicToggle.classList.remove('paused');
+    }
+    document.removeEventListener('touchstart', autoStartOnce);
+    document.removeEventListener('click', autoStartOnce);
+  }
+  document.addEventListener('touchstart', autoStartOnce, { once: true });
+  document.addEventListener('click', autoStartOnce, { once: true });
+
+  // ---------- scroll reveal ----------
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  reveals.forEach(el=>obs.observe(el));
+
+  // ---------- playful "No" button dodges ----------
+  const btnNo = document.getElementById('btnNo');
+  const btnWrap = document.querySelector('.btn-wrap');
+  let dodges = 0;
+  function dodge(){
+    const wrapRect = btnWrap.getBoundingClientRect();
+    const maxX = wrapRect.width/2 - 50;
+    const maxY = 20;
+    const x = (Math.random()*2-1)*maxX;
+    const y = (Math.random()*2-1)*maxY;
+    btnNo.style.transform = `translate(${x}px, ${y}px)`;
+    dodges++;
+    if(dodges === 1){ btnNo.textContent = '¿Segura?'; }
+    if(dodges === 3){ btnNo.textContent = 'Piénsalo bien...'; }
+    if(dodges === 5){ btnNo.textContent = 'No se vale 🙈'; }
+  }
+  btnNo.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodge(); });
+  btnNo.addEventListener('mouseenter', dodge);
+  btnNo.addEventListener('click', (e)=> e.preventDefault());
+
+  // ---------- "Yes" button ----------
+  const btnYes = document.getElementById('btnYes');
+  const afterMsg = document.getElementById('afterMsg');
+  const heartBurst = document.getElementById('heartBurst');
+  let answered = false;
+  btnYes.addEventListener('click', ()=>{
+    if(answered) return;
+    answered = true;
+    afterMsg.classList.add('show');
+    btnYes.textContent = '🤍';
+    burstHearts();
+  });
+
+  function burstHearts(){
+    for(let i=0;i<22;i++){
+      const h = document.createElement('div');
+      h.className = 'burst-heart';
+      h.innerHTML = '&#10084;';
+      h.style.left = (Math.random()*100)+'%';
+      h.style.color = Math.random() > 0.5 ? '#c98a8a' : '#a8615f';
+      h.style.fontSize = (14 + Math.random()*18)+'px';
+      const duration = 2.6 + Math.random()*1.8;
+      const delay = Math.random()*0.6;
+      h.style.animation = `riseHeart ${duration}s ease-out ${delay}s forwards`;
+      heartBurst.appendChild(h);
+      setTimeout(()=>h.remove(), (duration+delay)*1000 + 200);
+    }
+  }
+
+  const styleSheet = document.createElement('style');
+  styleSheet.textContent = `
+    @keyframes riseHeart{
+      0%{ transform: translateY(0) scale(0.6) rotate(0deg); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(-115vh) scale(1.1) rotate(20deg); opacity:0; }
+    }
+  `;
+  document.head.appendChild(styleSheet);
+</script>
+
+</body>
+</html>
